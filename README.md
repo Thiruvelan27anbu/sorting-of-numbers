@@ -21,7 +21,7 @@ To write and execute an Assembly Language Program for sorting data in Ascending 
  
 ## program (Ascending order)
 
-       MOV R7,30H     
+        MOV R7,30H     
        DEC R7         
 
 LOOP1: MOV R0,#40H
