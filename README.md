@@ -32,12 +32,13 @@ LOOP:  MOV A,@R0
        MOV B,@R0
        CJNE A,B,NEXT
 
-NEXT:  JC DOWN
 
+NEXT:  JC DOWN
        MOV @R0,A
        DEC R0
        MOV @R0,B
        INC R0
+
 
 DOWN:  DJNZ R6,LOOP
        DJNZ R7,LOOP1
