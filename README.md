@@ -19,7 +19,8 @@ To write and execute an Assembly Language Program for sorting data in Ascending 
 6. If **R7 ≠ 0**, repeat from Step 2.  
 7. Otherwise, stop the program.  
  
- ## Program (Ascending order)
+## program (Ascending order)
+
        MOV R7,30H     
        DEC R7         
 
@@ -45,6 +46,7 @@ DOWN:  DJNZ R6,LOOP
 HERE:  SJMP HERE
 
 END
+
 
 ## OUTPUT(Ascending order)
 Entering the number of elements to be stored in 30H
