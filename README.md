@@ -20,38 +20,44 @@ To write and execute an Assembly Language Program for sorting data in Ascending 
 7. Otherwise, stop the program.  
  
  ## Program (Ascending order)
+       MOV R7,30H     
+       DEC R7         
 
-      ORG 0000H
+LOOP1: MOV R0,#40H
+       MOV R6,30H
+       DEC R6
 
-        MOV R4,#04H
+LOOP:  MOV A,@R0
+       INC R0
+       MOV B,@R0
+       CJNE A,B,NEXT
 
-AGAIN:  MOV R3,#04H
-        MOV R0,#30H
+NEXT:  JC DOWN
 
-LOOP1:  MOV A,@R0
-        MOV B,A
-        INC R0
-        MOV A,@R0
-        CJNE A,B,CONTINUE
+       MOV @R0,A
+       DEC R0
+       MOV @R0,B
+       INC R0
 
-CONTINUE:
-        JNC SKIP
-        MOV @R0,B
-        DEC R0
-        MOV @R0,A
-        INC R0
+DOWN:  DJNZ R6,LOOP
+       DJNZ R7,LOOP1
 
-SKIP:   DJNZ R3,LOOP1
-        DJNZ R4,AGAIN
-
-STOP:   SJMP STOP
+HERE:  SJMP HERE
 
 END
 
 ## OUTPUT(Ascending order)
-<img width="1535" height="862" alt="image" src="https://github.com/user-attachments/assets/b846c0f5-fa98-4097-8b4e-73e97869e1d1" />
+Entering the number of elements to be stored in 30H
 
+<img width="669" height="218" alt="image" src="https://github.com/user-attachments/assets/170a5c67-8753-4bc1-b145-b24f34bc4842" />
 
+Entering the elements in 40H
+
+<img width="689" height="246" alt="image" src="https://github.com/user-attachments/assets/fb859df7-4581-4e49-982a-3f8b3ef03f38" />
+
+<img width="889" height="552" alt="image" src="https://github.com/user-attachments/assets/3102b804-30cc-4aea-8ed7-d0492149d26e" />
+
+<img width="629" height="226" alt="image" src="https://github.com/user-attachments/assets/9284d679-ea0d-4c27-8b51-a7b3bef11587" />
 
 ---
 
@@ -68,37 +74,28 @@ END
    - If **Yes**, stop the program.  
 ---
 ## Program (Descending order)
-      ORG 0000H
-
-        MOV R4,#04H
-
-AGAIN:  MOV R3,#04H
-        MOV R0,#30H
-
-LOOP1:  MOV A,@R0
-        MOV B,A
-        INC R0
-        MOV A,@R0
-        CJNE A,B,CONTINUE
-
-CONTINUE:
-        JC SKIP
-        MOV @R0,B
-        DEC R0
-        MOV @R0,A
-        INC R0
-
-SKIP:   DJNZ R3,LOOP1
-        DJNZ R4,AGAIN
-
-STOP:   SJMP STOP
-
+  LOOP1:MOV R0,#40H
+MOV R6,#04h
+DEC R6
+LOOP:MOV A,@R0
+INC R0
+MOV B,@R0
+CJNE A,B,NEXT
+NEXT:JNC DOWN
+MOV@R0,A
+DEC R0
+MOV@R0,B
+INC R0
+DOWN:DJNZ R6,LOOP
+MOV R1,#04h
+DJNZ R1,LOOP1
 END
 
 
+   
 
 ## OUTPUT(Descending order)
-<img width="1535" height="862" alt="image" src="https://github.com/user-attachments/assets/2742dfa7-12a4-43a5-8aae-2a604b2d0388" />
+<img width="1035" height="185" alt="image" src="https://github.com/user-attachments/assets/07204307-9a88-488c-8db0-8902543a3e95" />
 
 ## RESULT:
 Thus the sorting of given data was done using 8051 keil software.
