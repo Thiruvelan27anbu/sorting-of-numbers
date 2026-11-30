@@ -20,7 +20,6 @@ To write and execute an Assembly Language Program for sorting data in Ascending 
 7. Otherwise, stop the program.  
  
 ## program (Ascending order)
-
    MOV R7,30H     
        DEC R7         
 
@@ -46,6 +45,7 @@ DOWN:  DJNZ R6,LOOP
 HERE:  SJMP HERE
 
 END
+
 
 
 ## OUTPUT(Ascending order)
