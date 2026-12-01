@@ -1,4 +1,4 @@
-# sorting-of-numbers
+# Sorting-Of-Numbers
 ## Aim
 To write and execute an Assembly Language Program for sorting data in Ascending and  descending order using 8051 microcontroller on Keil software.
 ---
@@ -10,7 +10,7 @@ To write and execute an Assembly Language Program for sorting data in Ascending 
 
 ## Algorithm(ASCENDING ORDER)
 1. Initialize the register **R7** with count (number of elements).  
-2. Get the first two elements into two registers.  .
+2. Get the first two elements into two registers.  
 3. Compare the two elements:  
    - If the value in register **R0** is lower, exchange **A** and **R0** data.  
    - Otherwise, increment pointer and decrement register **R7**.  
@@ -18,49 +18,48 @@ To write and execute an Assembly Language Program for sorting data in Ascending 
 5. Increment pointer and decrement **R7**.  
 6. If **R7 ≠ 0**, repeat from Step 2.  
 7. Otherwise, stop the program.  
- 
-## program (Ascending order)
-   MOV R7,30H     
-       DEC R7         
+---
 
-LOOP1: MOV R0,#40H
-       MOV R6,30H
-       DEC R6
+## Program (Ascending order)
 
-LOOP:  MOV A,@R0
-       INC R0
-       MOV B,@R0
-       CJNE A,B,NEXT
+```asm
+      ORG 0000H
 
+        MOV R4,#04H
 
-NEXT:  JC DOWN
-       MOV @R0,A
-       DEC R0
-       MOV @R0,B
-       INC R0
+AGAIN:  MOV R3,#04H
+        MOV R0,#30H
 
+LOOP1:  MOV A,@R0
+        MOV B,A
+        INC R0
+        MOV A,@R0
+        CJNE A,B,CONTINUE
 
-DOWN:  DJNZ R6,LOOP
-       DJNZ R7,LOOP1
+CONTINUE:
+        JNC SKIP
+        MOV @R0,B
+        DEC R0
+        MOV @R0,A
+        INC R0
 
-HERE:  SJMP HERE
+SKIP:   DJNZ R3,LOOP1
+        DJNZ R4,AGAIN
+
+STOP:   SJMP STOP
 
 END
 
 
 
+```
+## flowchat
+<img width="1199" height="1312" alt="image" src="https://github.com/user-attachments/assets/b03947fa-67d0-4de0-8cbd-847ff38d82ed" />
+
 ## OUTPUT(Ascending order)
-Entering the number of elements to be stored in 30H
 
-<img width="669" height="218" alt="image" src="https://github.com/user-attachments/assets/170a5c67-8753-4bc1-b145-b24f34bc4842" />
+<img width="1535" height="862" alt="Screenshot 2026-10-24 143424" src="https://github.com/user-attachments/assets/db8beda1-a0c9-472c-8b5f-c63317f8e61a" />
 
-Entering the elements in 40H
-
-<img width="689" height="246" alt="image" src="https://github.com/user-attachments/assets/fb859df7-4581-4e49-982a-3f8b3ef03f38" />
-
-<img width="889" height="552" alt="image" src="https://github.com/user-attachments/assets/3102b804-30cc-4aea-8ed7-d0492149d26e" />
-
-<img width="629" height="226" alt="image" src="https://github.com/user-attachments/assets/9284d679-ea0d-4c27-8b51-a7b3bef11587" />
 
 ---
 
@@ -77,29 +76,48 @@ Entering the elements in 40H
    - If **Yes**, stop the program.  
 ---
 ## Program (Descending order)
-  LOOP1:MOV R0,#40H
-MOV R6,#04h
-DEC R6
-LOOP:MOV A,@R0
-INC R0
-MOV B,@R0
-CJNE A,B,NEXT
-NEXT:JNC DOWN
-MOV@R0,A
-DEC R0
-MOV@R0,B
-INC R0
-DOWN:DJNZ R6,LOOP
-MOV R1,#04h
-DJNZ R1,LOOP1
+
+```asm
+      ORG 0000H
+
+        MOV R4,#04H
+
+AGAIN:  MOV R3,#04H
+        MOV R0,#30H
+
+LOOP1:  MOV A,@R0
+        MOV B,A
+        INC R0
+        MOV A,@R0
+        CJNE A,B,CONTINUE
+
+CONTINUE:
+        JC SKIP
+        MOV @R0,B
+        DEC R0
+        MOV @R0,A
+        INC R0
+
+SKIP:   DJNZ R3,LOOP1
+        DJNZ R4,AGAIN
+
+STOP:   SJMP STOP
+
 END
 
 
-   
+
+
+```
+## flowchat
+<img width="1199" height="1312" alt="image" src="https://github.com/user-attachments/assets/0ee43c03-e67d-42c7-9672-d18b599a760f" />
 
 ## OUTPUT(Descending order)
-<img width="1035" height="185" alt="image" src="https://github.com/user-attachments/assets/07204307-9a88-488c-8db0-8902543a3e95" />
 
+<img width="1535" height="862" alt="Screenshot 2026-10-24 143001" src="https://github.com/user-attachments/assets/e7b1b8b6-195b-4da1-9ab4-18584b0a994d" />
+
+
+
+---
 ## RESULT:
 Thus the sorting of given data was done using 8051 keil software.
-
